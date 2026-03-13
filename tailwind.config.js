@@ -16,7 +16,14 @@ module.exports = {
     theme: {
         extend: {
             fontFamily: {
-                sans: ["Poppins", ...defaultTheme.fontFamily.sans],
+                sans: ["Quicksand", "Poppins", ...defaultTheme.fontFamily.sans],
+            },
+            colors: {
+                primary: '#4caf50',
+                secondary: '#2fbbfc',
+            },
+            borderRadius: {
+                'button': '8px',
             },
         },
     },

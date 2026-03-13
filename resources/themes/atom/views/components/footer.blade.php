@@ -1,18 +1,13 @@
-<footer
-    class="flex flex-col items-center justify-center w-full mt-auto text-sm text-gray-400 bg-gray-100 h-14 dark:bg-gray-900 md:flex-row md:justify-center md:px-8"
-    onclick="showFooter()">
-
-    <div class="md:font-semibold text-[12px] md:text-[14px] cursor-pointer hover:underline">
-        &copy {{ now()->format('Y') }} - {{ __(':hotel is a not for profit educational project', ['hotel' => $settings->get('hotel_name')]) }}
-    </div>
-</footer>
-
-<style>
-    .swal2-html-container {
-        max-height: 300px;
-        overflow-y: scroll;
-    }
-</style>
+{{-- Bobba Footer --}}
+<div class="flex justify-center mt-8 mb-6">
+    <footer class="text-center bobba-card topnotif cursor-pointer" onclick="showFooter()">
+        <p class="text-white text-xs opacity-70" style="padding-right: 12px; padding-left: 12px;">
+            &copy; {{ now()->format('Y') }} <span class="text-yellow-400">{{ $settings->get('hotel_name') }}</span> — {{ __(':hotel is a not for profit educational project', ['hotel' => $settings->get('hotel_name')]) }}
+            <br>
+            <span class="text-gray-400">{{ __('Powered by Atom CMS') }}</span>
+        </p>
+    </footer>
+</div>
 
 <script>
     function showFooter() {

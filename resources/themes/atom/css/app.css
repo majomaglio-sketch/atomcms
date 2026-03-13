@@ -2,10 +2,375 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ===== Bobba Theme Variables ===== */
+:root {
+    --theme-color: #1176cf;
+}
+
+/* ===== Bobba Base Styles ===== */
 .image-rendering-pixelated {
     image-rendering: pixelated;
 }
 
 .drop-shadow {
     -webkit-filter: drop-shadow(2px 1px 0 #fff) drop-shadow(-2px 1px 0 #fff) drop-shadow(0 -2px 0 #fff);
+}
+
+/* ===== Bobba Glassmorphism Cards ===== */
+.bobba-card {
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.15);
+    position: relative;
+    box-shadow: inset 0 0 10px rgb(0 0 0 / 36%), 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 24px;
+    padding: 24px;
+}
+
+.bobba-card-inner {
+    box-shadow: inset 0 0 10px rgb(51 131 180), 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== Bobba Top Notification Bar ===== */
+.topnotif {
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 10px;
+    color: #96f35b !important;
+    border-radius: 22px;
+}
+
+/* ===== Bobba Online Badge ===== */
+.onlines {
+    width: 100px;
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    padding: 5px;
+    border-radius: 24px;
+}
+
+/* ===== Bobba Hover Effects ===== */
+.hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hover-lift:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* ===== Bobba Navigation ===== */
+.bobba-nav-bar {
+    padding: 10px;
+    font-size: 13px;
+    border-radius: 22px;
+    width: fit-content;
+}
+
+.nav-tooltip {
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+.group:hover .nav-tooltip {
+    display: flex !important;
+}
+
+/* ===== Bobba Avatar Styles ===== */
+.bobba-avatar {
+    border-radius: 12px;
+    background-color: var(--theme-color);
+    transition: all .5s ease-in-out;
+    height: 54px;
+    width: 54px;
+    overflow: hidden;
+    text-align: center;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.pixel-avatar {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+/* ===== Bobba Forum Avatars (Last Registered) ===== */
+.homeForumAvatar {
+    margin-left: 15px;
+    margin-right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.homeForumAvatarImage {
+    height: 46px;
+    width: 46px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 50%;
+    box-shadow: inset 0 0 10px rgb(158 218 122), 0 4px 15px rgb(160 219 124);
+    background: rgb(160 219 124 / 70%);
+    padding: 3px;
+}
+
+.AvatarFigureCustom {
+    position: absolute;
+    left: -9px;
+    margin-top: -38%;
+    max-width: none;
+    image-rendering: pixelated;
+}
+
+/* ===== Bobba Badge Avatar ===== */
+.homeBadgeAvatarImage {
+    height: 50px;
+    width: 50px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 50%;
+    box-shadow: inset 0 0 10px rgb(255 234 139 / 69%), 0 4px 15px rgb(255 234 139 / 69%);
+    background: rgb(255 234 139 / 69%);
+    padding: 3px;
+}
+
+/* ===== Bobba Logo & Worlds ===== */
+.worlds-img-container {
+    top: -160px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 445px;
+    height: 248px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+    position: absolute;
+}
+
+.logo-habbo-img {
+    z-index: 2;
+    position: absolute;
+    width: 100%;
+    height: auto;
+    object-fit: none;
+    top: 29px;
+}
+
+/* ===== Bobba Image Helpers ===== */
+.img-fit-content {
+    max-width: fit-content;
+}
+
+.story-img {
+    max-width: 36px;
+}
+
+.scaleed {
+    scale: 2;
+    image-rendering: pixelated;
+}
+
+.currency-img {
+    image-rendering: pixelated;
+    width: 20px;
+    height: 20px;
+}
+
+/* ===== Bobba Color Buttons ===== */
+.color-btns-bar {
+    display: flex;
+    width: fit-content;
+    margin: auto;
+    top: -17px;
+    position: relative;
+}
+
+/* ===== Bobba Dedicaces Bar ===== */
+.dedicaces-bar {
+    display: flex;
+    align-items: center;
+    width: 397px;
+}
+
+.dedicaces-title {
+    background: #e53935;
+    color: white;
+    border-radius: 12px;
+    padding: 6px 16px;
+    font-weight: bold;
+    position: relative;
+}
+
+.dedicaces-arrow {
+    z-index: 3;
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 14px solid #e53935;
+}
+
+.dedicaces-marquee {
+    font-size: 15px;
+    color: #fff;
+    font-family: 'Quicksand', sans-serif;
+    max-width: 320px;
+}
+
+/* ===== Bobba Speech Bubble ===== */
+.speech-bubble {
+    position: relative;
+    background: rgba(197, 229, 253, 0.9);
+    border-radius: 16px;
+    padding: 8px 12px;
+    margin-left: 8px;
+    width: 95%;
+}
+
+.speech-bubble::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-right: 8px solid rgba(197, 229, 253, 0.9);
+}
+
+/* ===== Bobba Top Habbos ===== */
+.avatar-top-habbos {
+    bottom: -25px;
+    left: 22px;
+    width: 34px;
+    image-rendering: pixelated;
+    position: relative;
+    margin-right: 22px;
+    scale: 2;
+}
+
+/* ===== Bobba Staff ===== */
+.staff-habbos {
+    left: 22px;
+    image-rendering: pixelated;
+    position: relative;
+    margin-right: 34px;
+}
+
+/* ===== Bobba News Bubble ===== */
+.indexNewsBubbleLargeTitle {
+    position: absolute;
+    background-color: #4e8c48de;
+    color: white;
+    font-size: 11px;
+    padding: 8px;
+    text-align: center;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    bottom: 0;
+    width: 100%;
+}
+
+/* ===== Bobba Notification Animation ===== */
+.notif-anim {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    transform: translateX(-150%);
+    transition: transform 0.6s ease-in-out;
+    z-index: 1000;
+}
+
+.notif-anim.show {
+    transform: translateX(0);
+}
+
+.notif-anim.hide {
+    transform: translateX(-150%);
+}
+
+/* ===== Bobba Box Title ===== */
+.boxtitle {
+    width: 100%;
+    font-size: 15px;
+    padding: 10px;
+}
+
+/* ===== Bobba Backdrop Blur ===== */
+.bobba-blur {
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+/* ===== Bobba Currency Bar ===== */
+.currency {
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 10px;
+    border-radius: 22px;
+}
+
+/* ===== Bobba Sticky Menu ===== */
+#sticky-yanis {
+    transition: all .5s ease-in-out;
+}
+
+#sticky-yanis .top {
+    font-weight: bold;
+}
+
+#sticky-yanis .nav {
+    background: #0000003d;
+    border-radius: 19px;
+    margin-top: 10px;
+    padding: 8px 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    list-style: none;
+    min-width: 180px;
+    transition: all .5s ease-in-out;
+}
+
+#sticky-yanis .nav li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    cursor: pointer;
+    transition: background 0.18s;
+}
+
+#sticky-yanis .nav li:hover {
+    background: #00000042;
+    border-radius: 9px;
+}
+
+#sticky-yanis .nav li.logout {
+    color: #e53935;
+    font-weight: bold;
+    border-top: 1px solid #444;
+    margin-top: 6px;
+}
+
+/* ===== Bobba Animations ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== SweetAlert Overrides ===== */
+.swal2-html-container {
+    max-height: 300px;
+    overflow-y: scroll;
 }

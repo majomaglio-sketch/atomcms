@@ -1,64 +1,66 @@
-<nav x-data="{ dropdownVisible: false }" class="relative bg-white shadow dark:bg-gray-900" x-on:click.outside="dropdownVisible = false">
-    <div class="max-w-7xl min-h-[60px] px-4 md:flex md:items-center md:justify-between md:mx-auto">
-        <div class="relative flex flex-col items-center w-full h-full py-3 md:flex-1 md:w-auto gap-y-2 md:flex md:flex-row md:gap-x-8 md:gap-y-0 md:py-0">
-            <button class="relative block ml-auto text-gray-900 dark:text-white top-1.5 md:hidden" x-on:click="dropdownVisible = !dropdownVisible">
-                <x-icon.hamburger />
-            </button>
+{{-- Bobba Navigation Bar (only shown for authenticated users) --}}
+<div class="flex justify-center relative mb-6">
+    <nav class="mb-8 bobba-card topnotif bobba-nav-bar">
+        <div class="flex items-center gap-1">
+            {{-- Home --}}
+            <div class="relative group">
+                <a href="{{ route('users.me') }}" class="bg-white bg-opacity-20 text-white px-6 py-3 rounded-2xl hover-lift flex items-center justify-center" style="{{ request()->routeIs('users*') || request()->routeIs('profiles') ? 'color: #96f35b !important' : '' }}">
+                    <img src="{{ asset('images/bobba/Hotel.png') }}" class="rounded-full mb-1 pixel-avatar" alt="{{ __('Home') }}">
+                </a>
+                <div class="nav-tooltip absolute left-1/2 -translate-x-1/2 bottom-full mb-2 hidden group-hover:flex flex-col items-center z-50">
+                    <span class="bg-black bg-opacity-80 text-white text-xs rounded-lg px-3 py-1 whitespace-nowrap">{{ __('Home') }}</span>
+                </div>
+            </div>
 
-            @auth
-                <x-navigation.item href="#" icon="home" :active="request()->routeIs('users*') || request()->routeIs('profiles')" dropdown>
-                    {{ auth()->user()->username }}
+            {{-- Community / Articles --}}
+            <div class="relative group">
+                <a href="{{ route('community.articles.index') }}" class="bg-white bg-opacity-20 text-white px-6 py-3 rounded-2xl hover-lift flex items-center justify-center" style="{{ request()->routeIs('community*') ? 'color: #96f35b !important' : '' }}">
+                    <img src="{{ asset('images/bobba/Icon48.png') }}" class="rounded-full mb-1 pixel-avatar" alt="{{ __('Community') }}">
+                </a>
+                <div class="nav-tooltip absolute left-1/2 -translate-x-1/2 bottom-full mb-2 hidden group-hover:flex flex-col items-center z-50">
+                    <span class="bg-black bg-opacity-80 text-white text-xs rounded-lg px-3 py-1 whitespace-nowrap">{{ __('Community') }}</span>
+                </div>
+            </div>
 
-                    <x-slot:children>
-                        <x-dropdown.item href="{{ route('users.me') }}">{{ __('Home') }}</x-dropdown.item>
-                        <x-dropdown.item href="{{ route('profiles', auth()->user()) }}">{{ __('My Profile') }}</x-dropdown.item>
-                    </x-slot:children>
-                </x-navigation.item>
-            @endauth
+            {{-- Staff --}}
+            <div class="relative group">
+                <a href="{{ route('community.staff') }}" class="bg-white bg-opacity-20 text-white px-6 py-3 rounded-2xl hover-lift flex items-center justify-center" style="{{ request()->routeIs('community.staff') ? 'color: #96f35b !important' : '' }}">
+                    <img src="{{ asset('images/bobba/equipe.png') }}" class="rounded-full mb-1 pixel-avatar" alt="{{ __('Staff') }}">
+                </a>
+                <div class="nav-tooltip absolute left-1/2 -translate-x-1/2 bottom-full mb-2 hidden group-hover:flex flex-col items-center z-50">
+                    <span class="bg-black bg-opacity-80 text-white text-xs rounded-lg px-3 py-1 whitespace-nowrap">{{ __('Staff') }}</span>
+                </div>
+            </div>
 
-            @guest
-                <x-navigation.item href="{{ route('index') }}" icon="home" :active="request()->routeIs('index')">
-                    {{ __('Home') }}
-                </x-navigation.item>
-            @endguest
+            {{-- Leaderboards --}}
+            <div class="relative group">
+                <a href="{{ route('leaderboards') }}" class="bg-white bg-opacity-20 text-white px-6 py-3 rounded-2xl hover-lift flex items-center justify-center" style="{{ request()->routeIs('leaderboards') ? 'color: #96f35b !important' : '' }}">
+                    <img src="{{ asset('images/bobba/head-top.png') }}" class="rounded-full mb-1 pixel-avatar" alt="{{ __('Leaderboards') }}">
+                </a>
+                <div class="nav-tooltip absolute left-1/2 -translate-x-1/2 bottom-full mb-2 hidden group-hover:flex flex-col items-center z-50">
+                    <span class="bg-black bg-opacity-80 text-white text-xs rounded-lg px-3 py-1 whitespace-nowrap">{{ __('Leaderboards') }}</span>
+                </div>
+            </div>
 
-            <x-navigation.item href="#" icon="community" :active="request()->routeIs('community*')" dropdown>
-                {{ __('Community') }}
+            {{-- Shop --}}
+            <div class="relative group">
+                <a href="{{ route('shop.index') }}" class="bg-white bg-opacity-20 text-white px-6 py-3 rounded-2xl hover-lift flex items-center justify-center" style="{{ request()->routeIs('shop*') ? 'color: #96f35b !important' : '' }}">
+                    <img src="{{ asset('images/bobba/Icon230.png') }}" class="rounded-full mb-1 pixel-avatar" alt="{{ __('Shop') }}">
+                </a>
+                <div class="nav-tooltip absolute left-1/2 -translate-x-1/2 bottom-full mb-2 hidden group-hover:flex flex-col items-center z-50">
+                    <span class="bg-black bg-opacity-80 text-white text-xs rounded-lg px-3 py-1 whitespace-nowrap">{{ __('Shop') }}</span>
+                </div>
+            </div>
 
-                <x-slot:children>
-                    <x-dropdown.item href="{{ route('community.articles.index') }}">{{ __('Articles') }}</x-dropdown.item>
-                    <x-dropdown.item href="{{ route('community.staff') }}">{{ __('Staff') }}</x-dropdown.item>
-                    <x-dropdown.item href="{{ route('community.teams') }}">{{ __('Teams') }}</x-dropdown.item>
-                    <x-dropdown.item href="{{ route('community.staff-applications.index') }}">{{ __('Staff applications') }}</x-dropdown.item>
-                    <x-dropdown.item href="{{ route('community.photos.index') }}">{{ __('Photos') }}</x-dropdown.item>
-                </x-slot:children>
-            </x-navigation.item>
-
-            <x-navigation.item href="{{ route('leaderboards') }}" icon="leaderboards" :active="request()->routeIs('leaderboards')">
-                {{ __('Leaderboards') }}
-            </x-navigation.item>
-
-            <x-navigation.item href="{{ route('rare-values') }}" icon="leaderboards" :active="request()->routeIs('rare-values')">
-                {{ __('Rare values') }}
-            </x-navigation.item>
-
-            <x-navigation.item href="{{ route('shop.index') }}" icon="shop" :active="request()->routeIs('shop.index')">
-                {{ __('Shop') }}
-            </x-navigation.item>
-
-            <x-navigation.item href="#" icon="home" :active="request()->routeIs('help-center*')" dropdown>
-                {{ __('Assistance') }}
-
-                <x-slot:children>
-                    <x-dropdown.item href="{{ route('help-center.index') }}">{{ __('Help Center') }}</x-dropdown.item>
-                    <x-dropdown.item href="{{ route('help-center.rules') }}">{{ __('Rules') }}</x-dropdown.item>
-                </x-slot:children>
-            </x-navigation.item>
+            {{-- Help Center --}}
+            <div class="relative group">
+                <a href="{{ route('help-center.index') }}" class="bg-white bg-opacity-20 text-white px-6 py-3 rounded-2xl hover-lift flex items-center justify-center" style="{{ request()->routeIs('help-center*') ? 'color: #96f35b !important' : '' }}">
+                    <img src="{{ asset('images/bobba/head-help.png') }}" class="rounded-full mb-1 pixel-avatar" alt="{{ __('Help Center') }}">
+                </a>
+                <div class="nav-tooltip absolute left-1/2 -translate-x-1/2 bottom-full mb-2 hidden group-hover:flex flex-col items-center z-50">
+                    <span class="bg-black bg-opacity-80 text-white text-xs rounded-lg px-3 py-1 whitespace-nowrap">{{ __('Help Center') }}</span>
+                </div>
+            </div>
         </div>
-
-        <div :class="dropdownVisible ? 'flex md:flex' : 'hidden md:flex'" class="justify-end w-full gap-3 py-3 md:justify-center md:w-auto md:py-0">
-            <x-theme::theme.toggle />
-            <x-locale::language.selector />
-        </div>
-    </div>
-</nav>
+    </nav>
+</div>
